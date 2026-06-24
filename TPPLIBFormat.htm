@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://webpages.ull.es/users/jjsalaza/tpp/node2.html -->
+<HTML><HEAD>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content=Jordi name=Author>
+<META content="Microsoft FrontPage 5.0" name=GENERATOR></HEAD>
+<BODY><B>Reading a TPPLIB file</B> 
+<P>A TPPLIB&nbsp;File is exacty a TSPLIB file + two more sections 
+<P><B><FONT face="Courier New,Courier"><FONT 
+size=+2>DEMAND_SECTION:</FONT></FONT></B> 
+<P>The number of products and the demand is specified in this section. An 
+integer gives the number of products in the first line. Then, for each product, 
+demand has to be given by mean the product's id followed by the demanded amount 
+for this product. 
+<P>The first line is of the form <BR><I>&lt;integer&gt;</I> <BR>And each of the 
+following lines is of the form <BR><I>&lt;integer&gt; &lt;integer&gt;</I> 
+<BR>&nbsp; 
+<P><B><FONT 
+size=5 face="Courier New,Courier">OFFER_SECTION:</FONT></B><FONT 
+size=+4 face="Courier New,Courier"></FONT><font size="5"> </font> 
+<P>The offer of all markets are specified in the form (per line) 
+<P>&lt;<I>integer&gt; &lt;integer&gt; [&lt;integer&gt; &lt;integer&gt; 
+&lt;integer&gt;] ...</I> 
+<P>where the first integer gives the market's id, the following integer the 
+number of products offered by that market and as many triplets as the second 
+integer.&nbsp; Each integer of the triplet gives the product's id, product's 
+cost and product's availability respectively. In the classical TPP particular 
+instance the availability amount is 1. 
+<P>Notice that the market with label "1" is always the depot, so no amount is 
+offerted in this market. 
+<P><B>EXAMPLE</B> 
+<P><TT>NAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : SMALL&nbsp;TPP</TT> 
+<BR><TT>TYPE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : TPP</TT> 
+<BR><TT>COMMENT&nbsp;&nbsp; : EUCLIDEAN SMALL CTPP</TT> <BR><TT>DIMENSION : 
+5</TT> <BR><TT>EDGE_WEIGHT_TYPE : EUC_2D</TT> <BR><TT>DISPLAY_DATA_TYPE : 
+COORD_DISPLAY</TT> <BR><TT>NODE_COORD_SECTION :</TT> <BR><TT>1 445 258</TT> 
+<BR><TT>2 155 958</TT> <BR><TT>3 383 849</TT> <BR><TT>4 406 523</TT> <BR><TT>5 
+463 414</TT> <BR><TT>DEMAND_SECTION :</TT> <BR><TT>5</TT> <BR><TT>1&nbsp; 2</TT> 
+<BR><TT>2&nbsp; 3</TT> <BR><TT>3&nbsp; 7</TT> <BR><TT>4 11</TT> <BR><TT>5 
+20</TT> <BR><TT>OFFER_SECTION :</TT> <BR><TT>1 0</TT> <BR><TT>2 2&nbsp; 3&nbsp; 
+8&nbsp; 7&nbsp;&nbsp; 2 10 12</TT> <BR><TT>3 3&nbsp; 5&nbsp; 9&nbsp; 
+3&nbsp;&nbsp; 4&nbsp; 9 10&nbsp;&nbsp; 1&nbsp; 1&nbsp; 3</TT> <BR><TT>4 2&nbsp; 
+5&nbsp; 3 12&nbsp;&nbsp; 1&nbsp; 1&nbsp; 7</TT> <BR><TT>5 2&nbsp; 5&nbsp; 8 
+14&nbsp;&nbsp; 4&nbsp; 4&nbsp; 3</TT> <BR><TT>EOF</TT> </P></BODY></HTML>
